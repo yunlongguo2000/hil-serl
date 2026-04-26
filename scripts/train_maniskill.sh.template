@@ -1,0 +1,29 @@
+#!/bin/bash
+
+# --- 1. Environment & Driver Setup ---
+# Preload system libstdc++ to fix Conda/System GL conflicts
+export LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6
+export SAPIEN_NO_VULKAN_CHECK=1
+export SDL_AUDIODRIVER=dummy
+
+# --- 2. Paths Setup ---
+REPO_ROOT=$(pwd)
+export PYTHONPATH=$PYTHONPATH:$REPO_ROOT:$REPO_ROOT/examples:$REPO_ROOT/serl_robot_infra
+
+# --- 3. Training Parameters (CHANGE THESE) ---
+EXP_NAME="peg_insertion_maniskill"
+# Set DEMO_DIR to your VEPFS or local storage path
+DEMO_DIR=${DEMO_DIR:-"./demo_data"}
+DEMO_PATH="$DEMO_DIR/maniskill_peg_insertion_latest.pkl"
+CHECKPOINT_PATH="$DEMO_DIR/checkpoints/$EXP_NAME"
+
+mkdir -p $CHECKPOINT_PATH
+
+# --- 4. Launch RLPD Trainer ---
+python examples/train_rlpd.py \
+    --exp_name=$EXP_NAME \
+    --demo_path=$DEMO_PATH \
+    --checkpoint_path=$CHECKPOINT_PATH \
+    --eval_checkpoint_step=0 \
+    --dt=0.1 \
+    --render

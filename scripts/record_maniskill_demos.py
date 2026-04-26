@@ -46,8 +46,8 @@ def main():
     env = config.get_environment()
     teleop = KeyboardTeleop()
     
-    # Storage Path on VEPFS
-    demo_dir = "/vepfs-mlp2/c20250510/250404002/demo_data"
+    # Storage Path (Configurable via Environment Variable)
+    demo_dir = os.environ.get("DEMO_DIR", "./demo_data")
     os.makedirs(demo_dir, exist_ok=True)
     
     obs, info = env.reset()
