@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.toast
+.cache/
+
+# Build and Distribution
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# SERL / Data
+demo_data/
+checkpoints/
+classifier_ckpt/
+
+# System / IDE
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local scripts with sensitive paths
+scripts/*.sh
+!scripts/*.sh.template

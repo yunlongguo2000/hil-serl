@@ -1,5 +1,9 @@
 import numpy as np
-import pyrealsense2 as rs  # Intel RealSense cross-platform open-source API
+try:
+    import pyrealsense2 as rs  # Intel RealSense cross-platform open-source API
+except ImportError:
+    print("WARNING: pyrealsense2 not found. RealSense cameras will not work.")
+    rs = None
 
 
 class RSCapture:
